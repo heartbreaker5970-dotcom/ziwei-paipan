@@ -124,9 +124,9 @@ ziwei-paipan/
 ├── install.sh                  # macOS / Linux 一键安装
 ├── install.ps1                 # Windows 一键安装
 ├── package.json
+├── package-lock.json
 ├── LICENSE                     # 代码 MIT
-├── DATA-SOURCES.md             # 数据来源与许可说明
-└── PUSH-ME.md                  # 手动推送备用说明
+└── DATA-SOURCES.md             # 数据来源与许可说明
 ```
 
 ## 数据来源与许可
