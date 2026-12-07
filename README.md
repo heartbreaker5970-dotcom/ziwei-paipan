@@ -46,23 +46,52 @@
 
 ## 安装
 
-### 方式一：一键安装（推荐）
+### WorkBuddy 一键安装（复制即跑）
 
-**Windows（PowerShell）**
+**Windows — PowerShell**
 
 ```powershell
 irm https://raw.githubusercontent.com/heartbreaker5970-dotcom/ziwei-paipan/main/install.ps1 | iex
 ```
 
-**macOS / Linux**
+**macOS / Linux — bash**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/heartbreaker5970-dotcom/ziwei-paipan/main/install.sh | bash
 ```
 
-脚本会：克隆仓库到 `~/.workbuddy/skills/ziwei-paipan` → 安装依赖 → 跑一次排盘验证。
+脚本会：克隆仓库到 `~/.workbuddy/skills/ziwei-paipan` → 安装依赖 → 跑一次排盘验证。装完**重启 WorkBuddy 对话**，技能列表里出现「紫微斗数排盘」。
 
-### 方式二：手动安装
+### 其他 Agent（Claude Code / Cursor / Codex 等）
+
+Skill 本体（SKILL.md + 三个 Node 脚本）是通用的，不依赖 WorkBuddy 内部接口。**唯一差别是安装目录**：一键脚本默认装到 WorkBuddy 的 `~/.workbuddy/skills/`，别的 Agent 需要换到它自己的技能目录。
+
+环境变量或参数指定目标目录即可：
+
+```bash
+# macOS / Linux：--target 指向目标 Agent 的技能目录
+curl -fsSL https://raw.githubusercontent.com/heartbreaker5970-dotcom/ziwei-paipan/main/install.sh \
+  | bash -s -- --target ~/.claude/skills/ziwei-paipan
+```
+
+```powershell
+# Windows：先设环境变量，再跑同一条安装命令
+$env:ZIWEI_SKILL_TARGET = "$env:USERPROFILE\.claude\skills\ziwei-paipan"
+irm https://raw.githubusercontent.com/heartbreaker5970-dotcom/ziwei-paipan/main/install.ps1 | iex
+```
+
+常见 Agent 的技能目录（把上面命令里的路径换成对应值）：
+
+| Agent | 技能目录 |
+|---|---|
+| WorkBuddy（默认） | `~/.workbuddy/skills/ziwei-paipan` |
+| Claude Code | `~/.claude/skills/ziwei-paipan` |
+| Cursor | `~/.cursor/skills/ziwei-paipan` |
+| Codex | `~/.codex/skills/ziwei-paipan` |
+
+兼容性说明：SKILL.md 的 frontmatter 含 `display_name`、`agent_created` 等 WorkBuddy 字段，其他 Agent 通常忽略这些字段，不影响加载；脚本是纯 Node.js，只需 Node.js 18+ 和 git。装完重启对应 Agent 对话。
+
+### 手动安装
 
 ```bash
 git clone https://github.com/heartbreaker5970-dotcom/ziwei-paipan.git ~/.workbuddy/skills/ziwei-paipan
@@ -72,11 +101,9 @@ npm install
 
 Windows 用户把路径换成 `%USERPROFILE%\.workbuddy\skills\ziwei-paipan`。
 
-### 方式三：下载 zip
+### 下载 zip
 
-从 [Releases](https://github.com/heartbreaker5970-dotcom/ziwei-paipan/releases) 下载 zip，解压到 `~/.workbuddy/skills/ziwei-paipan`，然后进目录跑 `npm install`。
-
-安装后**重启 WorkBuddy 对话**，技能列表里就能看到「紫微斗数排盘」。
+从 [Releases](https://github.com/heartbreaker5970-dotcom/ziwei-paipan/releases) 下载 zip，解压到目标技能目录，然后进目录跑 `npm install`。
 
 ## 使用
 
@@ -124,7 +151,6 @@ ziwei-paipan/
 ├── install.sh                  # macOS / Linux 一键安装
 ├── install.ps1                 # Windows 一键安装
 ├── package.json
-├── package-lock.json
 ├── LICENSE                     # 代码 MIT
 └── DATA-SOURCES.md             # 数据来源与许可说明
 ```
