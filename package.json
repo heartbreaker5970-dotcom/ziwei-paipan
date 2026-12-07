@@ -1,0 +1,16 @@
+{
+  "name": "ziwei-paipan",
+  "version": "1.0.0",
+  "description": "紫微斗数排盘与倪师视角解读 WorkBuddy Skill",
+  "type": "module",
+  "scripts": {
+    "paipan": "node scripts/paipan.mjs",
+    "build-index": "node scripts/build_index.mjs",
+    "search": "node scripts/search_notes.mjs"
+  },
+  "keywords": ["ziwei", "紫微斗数", "排盘", "workbuddy", "skill"],
+  "license": "MIT",
+  "dependencies": {
+    "iztro": "^2.6.5"
+  }
+}
