@@ -1,10 +1,25 @@
 # 紫微斗数排盘 Skill 一键安装（Windows PowerShell）
+# 默认装到 WorkBuddy 技能目录；先设 $env:ZIWEI_SKILL_TARGET 可指定其他 Agent 的目录
+# 用法:
+#   irm https://raw.githubusercontent.com/heartbreaker5970-dotcom/ziwei-paipan/main/install.ps1 | iex
+#   $env:ZIWEI_SKILL_TARGET = "$env:USERPROFILE\.claude\skills\ziwei-paipan"
+#   irm https://raw.githubusercontent.com/heartbreaker5970-dotcom/ziwei-paipan/main/install.ps1 | iex
 $ErrorActionPreference = "Stop"
 
 $Repo = "https://github.com/heartbreaker5970-dotcom/ziwei-paipan.git"
-$SkillDir = Join-Path $env:USERPROFILE ".workbuddy\skills\ziwei-paipan"
+if ($env:ZIWEI_SKILL_TARGET) {
+  $SkillDir = $env:ZIWEI_SKILL_TARGET
+} else {
+  $SkillDir = Join-Path $env:USERPROFILE ".workbuddy\skills\ziwei-paipan"
+}
+
+$AgentName = "WorkBuddy"
+if ($SkillDir -match '\.claude') { $AgentName = "Claude Code" }
+elseif ($SkillDir -match '\.cursor') { $AgentName = "Cursor" }
+elseif ($SkillDir -match '\.codex') { $AgentName = "Codex" }
 
 Write-Host "==> 紫微斗数排盘 Skill 安装"
+Write-Host "    目标 Agent: $AgentName"
 Write-Host "    目标目录: $SkillDir"
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -46,6 +61,6 @@ Write-Host "    排盘验证通过"
 Pop-Location
 
 Write-Host ""
-Write-Host "安装完成。重启 WorkBuddy 对话，技能列表里会出现「紫微斗数排盘」。"
+Write-Host "安装完成。重启 $AgentName 对话，技能列表里会出现「紫微斗数排盘」。"
 Write-Host "补全倪师笔记索引（可选）:"
 Write-Host "  cd `"$SkillDir`"; node scripts/build_index.mjs P03,P05,P07"
