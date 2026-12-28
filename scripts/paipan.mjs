@@ -5,6 +5,7 @@
 //           6=午(11-13), 7=未(13-15), 8=申(15-17), 9=酉(17-19), 10=戌(19-21), 11=亥(21-23), 12=晚子时(23-24)
 
 import { astro } from 'iztro';
+import { Solar } from 'lunar-typescript';
 
 const [, , date, timeIndexRaw, genderRaw, ...flags] = process.argv;
 
@@ -37,6 +38,17 @@ try {
 }
 
 const TIME_NAMES = ['早子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时','晚子时'];
+const TIME_RANGES = ['00:00–01:00','01:00–03:00','03:00–05:00','05:00–07:00','07:00–09:00','09:00–11:00','11:00–13:00','13:00–15:00','15:00–17:00','17:00–19:00','19:00–21:00','21:00–23:00','23:00–24:00'];
+
+// 农历日期：按公历日期当天换算（晚子时仍属当天农历）
+const [y, m, d] = date.split('-').map(Number);
+let lunarText = '';
+try {
+  const l = Solar.fromYmdHms(y, m, d, 0, 0, 0).getLunar();
+  lunarText = `${l.getYearInGanZhi()}年${l.getMonthInChinese()}月${l.getDayInChinese()}`;
+} catch (e) {
+  lunarText = '';
+}
 
 const simplifyStar = (s) => ({
   名称: s.name,
@@ -73,7 +85,9 @@ const shenPalace = palaces.find((p) => p.是否身宫);
 const result = {
   输入: {
     公历日期: date,
+    农历: lunarText,
     时辰: TIME_NAMES[timeIndex],
+    时段: TIME_RANGES[timeIndex],
     时辰索引: timeIndex,
     性别: gender === 'male' ? '男' : '女',
   },
